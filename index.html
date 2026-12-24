@@ -2,11 +2,24 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ارزیار (ArzYar)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>ArzYar | ارزیار</title>
+
+  <!-- متاتگ‌های استاندارد PWA و Android -->
+  <meta name="description" content="ماشین‌حساب ساده و دقیق تبدیل تومان ایران و افغانی افغانستان با محاسبه سود صراف و رسید تصویری" />
+  <meta name="theme-color" content="#0B1F3A" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ArzYar" />
+  <link rel="manifest" href="/ArzYar/manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/ArzYar/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="/ArzYar/icon-192.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
   <style>
     :root {
       --navy: #0B1F3A;
@@ -50,6 +63,56 @@
       max-width: 540px;
       margin: 0 auto;
       padding: 14px;
+    }
+
+    .update-bar, .install-bar, .notice-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-radius: 16px;
+      padding: 11px 14px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+
+    .update-bar {
+      background: #0F172A;
+      color: #fff;
+    }
+
+    .install-bar {
+      background: var(--card);
+      border: 1.5px solid var(--navy);
+      color: var(--text);
+    }
+
+    .notice-bar {
+      background: #FEF3C7;
+      color: #78350F;
+      border: 1px solid #F59E0B;
+    }
+
+    html.dark .notice-bar {
+      background: #3B2806;
+      color: #FDE68A;
+      border-color: #B45309;
+    }
+
+    .bar-btn {
+      border: 0;
+      background: var(--red);
+      color: #fff;
+      border-radius: 11px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
     }
 
     .topbar {
@@ -507,12 +570,53 @@
     .toast.show {
       transform: translateX(-50%) translateY(0);
     }
+
+    .remote-banner {
+      display: none;
+      margin-bottom: 14px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--card);
+      box-shadow: var(--shadow);
+      text-decoration: none;
+    }
+
+    .remote-banner img {
+      width: 100%;
+      display: block;
+      max-height: 150px;
+      object-fit: cover;
+    }
   </style>
 </head>
 <body>
   <div class="toast" id="toast"></div>
 
   <div class="app">
+    <!-- پیام نسخه جدید -->
+    <div class="update-bar" id="updateBar">
+      <span>🔄 نسخه جدید در دسترس است</span>
+      <button class="bar-btn" id="reloadAppBtn" type="button">به‌روزرسانی</button>
+    </div>
+
+    <!-- بنر نصب PWA -->
+    <div class="install-bar" id="installBar">
+      <span>📲 نصب اپلیکیشن ارزیار روی گوشی</span>
+      <button class="bar-btn" id="installBtn" type="button">نصب برنامه</button>
+    </div>
+
+    <!-- اطلاعیه آنلاین (از content.json) -->
+    <div class="notice-bar" id="noticeBar">
+      <span id="noticeText"></span>
+      <a class="bar-btn" id="noticeLink" href="#" target="_blank" rel="noopener" style="display:none;">مشاهده</a>
+    </div>
+
+    <!-- بنر تبلیغاتی آنلاین (از content.json) -->
+    <a class="remote-banner" id="remoteBanner" href="#" target="_blank" rel="noopener">
+      <img id="remoteBannerImg" src="" alt="" />
+    </a>
+
     <div class="topbar">
       <div class="brand">
         <div class="brand-icon">💱</div>
@@ -543,7 +647,7 @@
             <span class="hint" id="amountHint">مثال: 100,000,000</span>
           </div>
           <div class="input-wrap">
-            <input class="input" id="amountInput" type="text" inputmode="decimal" value="100,000,000" />
+            <input class="input" id="amountInput" type="text" inputmode="decimal" autocomplete="off" value="100,000,000" />
             <button class="clear-btn" id="clearAmountBtn" type="button">×</button>
           </div>
           <div class="chips" id="presetChips"></div>
@@ -555,7 +659,7 @@
             <span class="hint">مثلاً 0.220 یا 0.240</span>
           </div>
           <div class="input-wrap">
-            <input class="input" id="rateInput" type="text" inputmode="decimal" value="0.220" />
+            <input class="input" id="rateInput" type="text" inputmode="decimal" autocomplete="off" value="0.220" />
             <button class="clear-btn" id="clearRateBtn" type="button">×</button>
           </div>
         </div>
@@ -612,7 +716,7 @@
           <label for="feeMillionsInput">تعداد میلیون تومان</label>
           <span class="hint">مثلاً 100 یا 80</span>
         </div>
-        <input class="input" id="feeMillionsInput" type="text" inputmode="decimal" value="100" />
+        <input class="input" id="feeMillionsInput" type="text" inputmode="decimal" autocomplete="off" value="100" />
       </div>
 
       <div class="field">
@@ -620,7 +724,7 @@
           <label for="feePerMillionInput">سود صراف به ازای هر ۱ میلیون (افغانی)</label>
           <span class="hint">مثلاً 20</span>
         </div>
-        <input class="input" id="feePerMillionInput" type="text" inputmode="decimal" value="20" />
+        <input class="input" id="feePerMillionInput" type="text" inputmode="decimal" autocomplete="off" value="20" />
       </div>
 
       <div class="fee-box">
@@ -638,7 +742,7 @@
         </div>
       </div>
 
-      <div class="actions" style="margin-top:14px;">
+      <div class="actions" style="margin-top:14px;grid-template-columns:1fr;">
         <button class="primary-btn" id="feeReceiptBtn" type="button">🧾 ساخت رسید با سود صراف</button>
       </div>
     </div>
@@ -661,10 +765,14 @@
   </div>
 
   <script>
+    const BASE_PATH = "/ArzYar/";
     const STORAGE_KEY = "arzyar_history_v1";
+    const THEME_KEY = "arzyar_theme_v1";
     let direction = "IR_TO_AF";
     let lastCalc = null;
     let receiptData = null;
+    let deferredPrompt = null;
+    let waitingWorker = null;
 
     const el = (id) => document.getElementById(id);
 
@@ -675,14 +783,19 @@
       setTimeout(() => t.classList.remove("show"), 2000);
     }
 
-    function parseNum(raw) {
-      if (raw == null) return NaN;
+    // تبدیل ارقام فارسی/عربی به انگلیسی
+    function toEnglishDigits(str) {
       const map = {
         "۰":"0","۱":"1","۲":"2","۳":"3","۴":"4","۵":"5","۶":"6","۷":"7","۸":"8","۹":"9",
         "٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9",
-        "٫":".","/":".","،":""
+        "٫":".","/":"."
       };
-      const cleaned = String(raw).trim().replace(/[۰-۹٠-٩٫\/،, ]/g, (ch) => map[ch] ?? "");
+      return String(str ?? "").replace(/[۰-۹٠-٩٫\/]/g, (ch) => map[ch] ?? ch);
+    }
+
+    function parseNum(raw) {
+      if (raw == null) return NaN;
+      const cleaned = toEnglishDigits(raw).replace(/[،,\s]/g, "");
       const n = Number(cleaned);
       return Number.isFinite(n) ? n : NaN;
     }
@@ -693,6 +806,48 @@
         minimumFractionDigits: decimals,
         maximumFractionDigits: decimals
       });
+    }
+
+    // جداکننده زنده سه‌رقمی با حفظ مکان‌نما (Cursor)
+    function formatLiveInput(input) {
+      const oldVal = input.value;
+      const selStart = input.selectionStart ?? oldVal.length;
+
+      // تعداد کاراکترهای واقعی (رقم یا نقطه اعشار) قبل از مکان‌نما
+      const beforeCursor = toEnglishDigits(oldVal.slice(0, selStart)).replace(/[^0-9.]/g, "");
+      const significantBefore = beforeCursor.length;
+
+      // پاک‌سازی کل مقدار و حفظ فقط یک نقطه اعشار
+      let raw = toEnglishDigits(oldVal).replace(/[^0-9.]/g, "");
+      const firstDot = raw.indexOf(".");
+      if (firstDot !== -1) {
+        raw = raw.slice(0, firstDot + 1) + raw.slice(firstDot + 1).replace(/\./g, "");
+      }
+
+      if (!raw) {
+        input.value = "";
+        return;
+      }
+
+      const parts = raw.split(".");
+      let intPart = parts[0].replace(/^0+(?=\d)/, "");
+      const decPart = parts.length > 1 ? "." + parts[1] : "";
+      const formattedInt = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      const newVal = formattedInt + decPart;
+
+      if (oldVal !== newVal) {
+        input.value = newVal;
+        // بازگردانی دقیق مکان‌نما
+        let pos = 0;
+        let count = 0;
+        while (pos < newVal.length && count < significantBefore) {
+          if (/[0-9.]/.test(newVal[pos])) count++;
+          pos++;
+        }
+        try {
+          input.setSelectionRange(pos, pos);
+        } catch {}
+      }
     }
 
     function nowText() {
@@ -753,6 +908,7 @@
       let unit = "";
       let dirText = "";
 
+      // فرمول‌های اصلی بدون تغییر
       if (direction === "IR_TO_AF") {
         result = (amount * rate) / 1000;
         formula = `${fmt(amount)} × ${rate} ÷ 1,000`;
@@ -939,11 +1095,58 @@
       return txt;
     }
 
-    // رویدادها
+    // دریافت محتوای آنلاین قابل‌تغییر بدون APK جدید
+    async function loadRemoteContent() {
+      try {
+        const res = await fetch(`${BASE_PATH}content.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+
+        if (data.notice && data.notice.enabled && data.notice.text) {
+          el("noticeText").textContent = data.notice.text;
+          if (data.notice.link) {
+            el("noticeLink").href = data.notice.link;
+            el("noticeLink").style.display = "inline-block";
+          } else {
+            el("noticeLink").style.display = "none";
+          }
+          el("noticeBar").style.display = "flex";
+        } else {
+          el("noticeBar").style.display = "none";
+        }
+
+        if (data.banner && data.banner.enabled && data.banner.imageUrl) {
+          el("remoteBannerImg").src = data.banner.imageUrl;
+          el("remoteBannerImg").alt = data.banner.title || "اعلان";
+          el("remoteBanner").href = data.banner.link || "#";
+          el("remoteBanner").style.display = "block";
+        } else {
+          el("remoteBanner").style.display = "none";
+        }
+      } catch {
+        // در صورت نبودن content.json یا قطع اینترنت، برنامه بدون خطا ادامه می‌دهد
+      }
+    }
+
+    // ذخیره و بازیابی تم
+    function applySavedTheme() {
+      try {
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved === "dark") {
+          document.documentElement.classList.add("dark");
+          el("themeBtn").textContent = "☀️";
+        }
+      } catch {}
+    }
+
+    // رویدادهای ورودی با جداکننده زنده سه‌رقمی
+    el("amountInput").addEventListener("input", (e) => {
+      formatLiveInput(e.target);
+      calculate();
+    });
+    el("rateInput").addEventListener("input", () => calculate());
     el("dirIrToAf").onclick = () => setDirection("IR_TO_AF");
     el("dirAfToIr").onclick = () => setDirection("AF_TO_IR");
-    el("amountInput").addEventListener("input", () => calculate());
-    el("rateInput").addEventListener("input", () => calculate());
     el("calcBtn").onclick = () => {
       const res = calculate(true);
       if (res) el("resultCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -1040,13 +1243,72 @@
     };
 
     el("themeBtn").onclick = () => {
-      document.documentElement.classList.toggle("dark");
-      el("themeBtn").textContent = document.documentElement.classList.contains("dark") ? "☀️" : "🌙";
+      const isDark = document.documentElement.classList.toggle("dark");
+      el("themeBtn").textContent = isDark ? "☀️" : "🌙";
+      try {
+        localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+      } catch {}
     };
 
+    // مدیریت نصب PWA
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      el("installBar").style.display = "flex";
+    });
+
+    el("installBtn").onclick = async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      el("installBar").style.display = "none";
+    };
+
+    window.addEventListener("appinstalled", () => {
+      el("installBar").style.display = "none";
+      showToast("ارزیار با موفقیت نصب شد");
+    });
+
+    // ثبت Service Worker نسخه v3 و تشخیص نسخه جدید
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register(`${BASE_PATH}service-worker.js`, { scope: BASE_PATH }).then((reg) => {
+          if (reg.waiting) {
+            waitingWorker = reg.waiting;
+            el("updateBar").style.display = "flex";
+          }
+          reg.addEventListener("updatefound", () => {
+            const newWorker = reg.installing;
+            if (!newWorker) return;
+            newWorker.addEventListener("statechange", () => {
+              if (newWorker.state === "installed" && navigator.serviceWorker.controller) {
+                waitingWorker = newWorker;
+                el("updateBar").style.display = "flex";
+              }
+            });
+          });
+        }).catch(() => {});
+      });
+
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        window.location.reload();
+      });
+    }
+
+    el("reloadAppBtn").onclick = () => {
+      if (waitingWorker) {
+        waitingWorker.postMessage("SKIP_WAITING");
+      } else {
+        window.location.reload();
+      }
+    };
+
+    applySavedTheme();
     renderChips();
     calculate();
     renderHistory();
+    loadRemoteContent();
   </script>
 </body>
 </html>

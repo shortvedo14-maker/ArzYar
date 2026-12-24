@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "notice": {
+    "enabled": false,
+    "text": "",
+    "link": ""
+  },
+  "banner": {
+    "enabled": false,
+    "title": "",
+    "imageUrl": "",
+    "link": ""
+  }
+}

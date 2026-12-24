@@ -1,0 +1,41 @@
+{
+  "name": "ArzYar | ارزیار",
+  "short_name": "ArzYar",
+  "description": "ماشین‌حساب ساده و دقیق تبدیل تومان ایران و افغانی افغانستان با محاسبه سود صراف و رسید تصویری",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/ArzYar/",
+  "scope": "/ArzYar/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#0B1F3A",
+  "theme_color": "#0B1F3A",
+  "categories": ["finance", "utilities"],
+  "icons": [
+    {
+      "src": "/ArzYar/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/ArzYar/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/ArzYar/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/ArzYar/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

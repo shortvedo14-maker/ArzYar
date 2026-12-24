@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ارزیار (ArzYar)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0B1F3A;
+      --navy-2: #15335C;
+      --red: #D32F2F;
+      --green: #16A34A;
+      --bg: #F3F6FA;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --input-bg: #F8FAFC;
+      --shadow: 0 10px 28px rgba(11, 31, 58, 0.08);
+    }
+
+    html.dark {
+      --bg: #07111F;
+      --card: #0F1E33;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --border: #1E324D;
+      --input-bg: #13253E;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Vazirmatn", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 92px;
+    }
+
+    .app {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, var(--navy), var(--navy-2));
+      color: #fff;
+      border-radius: 22px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.14);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .theme-btn {
+      border: 0;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .dir-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .dir-btn {
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 18px;
+      padding: 13px 12px;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: 0.18s ease;
+    }
+
+    .dir-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .dir-flags {
+      font-size: 18px;
+      font-weight: 800;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .dir-label {
+      font-size: 12px;
+      opacity: 0.9;
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 7px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 13px 16px 13px 44px;
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 800;
+      direction: ltr;
+      text-align: left;
+      outline: none;
+    }
+
+    .input:focus {
+      border-color: var(--navy);
+    }
+
+    .clear-btn {
+      position: absolute;
+      left: 10px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 20px;
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 9px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 7px 11px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .primary-btn {
+      width: 100%;
+      border: 0;
+      background: var(--navy);
+      color: #fff;
+      border-radius: 17px;
+      padding: 14px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .result-card {
+      background: linear-gradient(155deg, var(--navy), var(--navy-2));
+      color: #fff;
+      border-radius: 24px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .result-card.flash {
+      outline: 3px solid rgba(255, 255, 255, 0.55);
+    }
+
+    .result-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      opacity: 0.85;
+      margin-bottom: 8px;
+    }
+
+    .formula {
+      font-size: 15px;
+      font-weight: 700;
+      direction: ltr;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 9px 12px;
+      border-radius: 13px;
+      margin-bottom: 12px;
+      word-break: break-all;
+    }
+
+    .result-main {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .result-num {
+      font-size: 32px;
+      font-weight: 800;
+      direction: ltr;
+      line-height: 1.1;
+    }
+
+    .result-unit {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .act-btn {
+      border: 0;
+      border-radius: 14px;
+      padding: 11px 8px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+
+    .fee-btn {
+      width: 100%;
+      border: 0;
+      border-radius: 18px;
+      padding: 15px;
+      background: var(--red);
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .hist-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .hist-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .hist-val {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .hist-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mini-btn.danger {
+      color: var(--red);
+      border-color: rgba(211, 47, 47, 0.35);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      z-index: 20;
+    }
+
+    .bottom-nav-inner {
+      width: 100%;
+      max-width: 540px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .nav-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 12px 8px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--navy);
+    }
+
+    html.dark .nav-btn.active {
+      color: #fff;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.65);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 540px;
+      background: var(--card);
+      border-radius: 26px 26px 0 0;
+      padding: 20px 18px 28px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .sheet-title {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .close-btn {
+      border: 0;
+      background: var(--input-bg);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .fee-box {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .fee-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .fee-row:last-child {
+      margin-bottom: 0;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    canvas#receiptCanvas {
+      width: 100%;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 100;
+      transition: 0.22s ease;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="toast" id="toast"></div>
+
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-icon">💱</div>
+        <div>
+          <div class="brand-title">ارزیار (ArzYar)</div>
+          <div class="brand-sub">ماشین‌حساب تومان و افغانی</div>
+        </div>
+      </div>
+      <button class="theme-btn" id="themeBtn" title="تغییر حالت">🌙</button>
+    </div>
+
+    <div id="tabCalc">
+      <div class="dir-grid">
+        <button class="dir-btn active" id="dirIrToAf" type="button">
+          <span class="dir-flags">🇮🇷 ← 🇦🇫</span>
+          <span class="dir-label">ایران به افغانستان (÷ 1,000)</span>
+        </button>
+        <button class="dir-btn" id="dirAfToIr" type="button">
+          <span class="dir-flags">🇦🇫 ← 🇮🇷</span>
+          <span class="dir-label">افغانستان به ایران (× 1,000)</span>
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="field">
+          <div class="field-head">
+            <label id="amountLabel" for="amountInput">مبلغ تومان</label>
+            <span class="hint" id="amountHint">مثال: 100,000,000</span>
+          </div>
+          <div class="input-wrap">
+            <input class="input" id="amountInput" type="text" inputmode="decimal" value="100,000,000" />
+            <button class="clear-btn" id="clearAmountBtn" type="button">×</button>
+          </div>
+          <div class="chips" id="presetChips"></div>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="rateInput">نرخ روز</label>
+            <span class="hint">مثلاً 0.220 یا 0.240</span>
+          </div>
+          <div class="input-wrap">
+            <input class="input" id="rateInput" type="text" inputmode="decimal" value="0.220" />
+            <button class="clear-btn" id="clearRateBtn" type="button">×</button>
+          </div>
+        </div>
+
+        <button class="primary-btn" id="calcBtn" type="button">🧮 محاسبه کن</button>
+      </div>
+
+      <div class="result-card" id="resultCard">
+        <div class="result-top">
+          <span id="resultDirLabel">🇮🇷 ایران به افغانستان</span>
+          <span id="resultTime"></span>
+        </div>
+        <div class="formula" id="formulaDisplay">100,000,000 × 0.220 ÷ 1,000</div>
+        <div class="result-main">
+          <div class="result-num" id="resultValue">22,000</div>
+          <div class="result-unit" id="resultUnit">افغانی</div>
+        </div>
+        <div class="actions">
+          <button class="act-btn" id="saveHistBtn" type="button">💾 ذخیره</button>
+          <button class="act-btn" id="copyBtn" type="button">📋 کپی</button>
+          <button class="act-btn" id="receiptBtn" type="button">🧾 رسید</button>
+        </div>
+      </div>
+
+      <button class="fee-btn" id="openFeeBtn" type="button">💼 محاسبه سود صراف (بر اساس میلیون تومان)</button>
+    </div>
+
+    <div id="tabHistory" style="display:none;">
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>تاریخچه محاسبات</strong>
+        <button class="mini-btn danger" id="clearAllHistBtn" type="button">پاک کردن همه</button>
+      </div>
+      <div id="historyList"></div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" id="navCalc" type="button">🧮 ماشین‌حساب</button>
+      <button class="nav-btn" id="navHistory" type="button">🕒 تاریخچه</button>
+    </div>
+  </nav>
+
+  <!-- مودال سود صراف -->
+  <div class="modal-backdrop" id="feeModal">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div class="sheet-title">💼 محاسبه سود صراف</div>
+        <button class="close-btn" id="closeFeeBtn" type="button">×</button>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="feeMillionsInput">تعداد میلیون تومان</label>
+          <span class="hint">مثلاً 100 یا 80</span>
+        </div>
+        <input class="input" id="feeMillionsInput" type="text" inputmode="decimal" value="100" />
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="feePerMillionInput">سود صراف به ازای هر ۱ میلیون (افغانی)</label>
+          <span class="hint">مثلاً 20</span>
+        </div>
+        <input class="input" id="feePerMillionInput" type="text" inputmode="decimal" value="20" />
+      </div>
+
+      <div class="fee-box">
+        <div class="fee-row">
+          <span>فرمول سود صراف:</span>
+          <strong id="feeFormula" dir="ltr">20 × 100</strong>
+        </div>
+        <div class="fee-row">
+          <span>کل سود صراف:</span>
+          <strong id="feeTotal" dir="ltr">2,000 AFN</strong>
+        </div>
+        <div class="fee-row">
+          <span>خالص دریافتی پس از کسر سود:</span>
+          <strong id="feeNet" dir="ltr">20,000 AFN</strong>
+        </div>
+      </div>
+
+      <div class="actions" style="margin-top:14px;">
+        <button class="primary-btn" id="feeReceiptBtn" type="button">🧾 ساخت رسید با سود صراف</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال رسید بانکی -->
+  <div class="modal-backdrop" id="receiptModal">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div class="sheet-title">🧾 رسید اطلاع‌رسانی ارزیار</div>
+        <button class="close-btn" id="closeReceiptBtn" type="button">×</button>
+      </div>
+      <canvas id="receiptCanvas" width="760" height="1040"></canvas>
+      <div class="actions">
+        <button class="mini-btn" id="shareReceiptBtn" type="button">📤 اشتراک‌گذاری</button>
+        <button class="mini-btn" id="downloadReceiptBtn" type="button">⬇ دانلود PNG</button>
+        <button class="mini-btn" id="copyReceiptTextBtn" type="button">📋 کپی متن</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "arzyar_history_v1";
+    let direction = "IR_TO_AF";
+    let lastCalc = null;
+    let receiptData = null;
+
+    const el = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const t = el("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    function parseNum(raw) {
+      if (raw == null) return NaN;
+      const map = {
+        "۰":"0","۱":"1","۲":"2","۳":"3","۴":"4","۵":"5","۶":"6","۷":"7","۸":"8","۹":"9",
+        "٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9",
+        "٫":".","/":".","،":""
+      };
+      const cleaned = String(raw).trim().replace(/[۰-۹٠-٩٫\/،, ]/g, (ch) => map[ch] ?? "");
+      const n = Number(cleaned);
+      return Number.isFinite(n) ? n : NaN;
+    }
+
+    function fmt(n, decimals = 0) {
+      if (!Number.isFinite(n)) return "0";
+      return n.toLocaleString("en-US", {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+    }
+
+    function nowText() {
+      const d = new Date();
+      const pad = (x) => String(x).padStart(2, "0");
+      return `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} - ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function renderChips() {
+      const wrap = el("presetChips");
+      const presets = direction === "IR_TO_AF"
+        ? [1000000, 10000000, 50000000, 100000000]
+        : [1000, 5000, 22000, 50000];
+      wrap.innerHTML = "";
+      presets.forEach((v) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip";
+        b.textContent = fmt(v);
+        b.onclick = () => {
+          el("amountInput").value = fmt(v);
+          calculate();
+        };
+        wrap.appendChild(b);
+      });
+    }
+
+    function setDirection(dir) {
+      direction = dir;
+      el("dirIrToAf").classList.toggle("active", dir === "IR_TO_AF");
+      el("dirAfToIr").classList.toggle("active", dir === "AF_TO_IR");
+      if (dir === "IR_TO_AF") {
+        el("amountLabel").textContent = "مبلغ تومان";
+        el("amountHint").textContent = "مثال: 100,000,000";
+        el("amountInput").value = "100,000,000";
+      } else {
+        el("amountLabel").textContent = "مبلغ افغانی";
+        el("amountHint").textContent = "مثال: 22,000";
+        el("amountInput").value = "22,000";
+      }
+      renderChips();
+      calculate();
+    }
+
+    function calculate(flash = false) {
+      const amount = parseNum(el("amountInput").value);
+      const rate = parseNum(el("rateInput").value);
+      const time = nowText();
+
+      if (!(amount > 0) || !(rate > 0)) {
+        el("formulaDisplay").textContent = "مبلغ و نرخ معتبر وارد کنید";
+        el("resultValue").textContent = "0";
+        return null;
+      }
+
+      let result = 0;
+      let formula = "";
+      let unit = "";
+      let dirText = "";
+
+      if (direction === "IR_TO_AF") {
+        result = (amount * rate) / 1000;
+        formula = `${fmt(amount)} × ${rate} ÷ 1,000`;
+        unit = "افغانی";
+        dirText = "🇮🇷 ایران به افغانستان";
+      } else {
+        result = (amount / rate) * 1000;
+        formula = `${fmt(amount)} ÷ ${rate} × 1,000`;
+        unit = "تومان";
+        dirText = "🇦🇫 افغانستان به ایران";
+      }
+
+      const rounded = Math.round(result * 100) / 100;
+      const dec = Number.isInteger(rounded) ? 0 : 2;
+
+      el("resultDirLabel").textContent = dirText;
+      el("resultTime").textContent = time;
+      el("formulaDisplay").textContent = formula;
+      el("resultValue").textContent = fmt(rounded, dec);
+      el("resultUnit").textContent = unit;
+
+      if (flash) {
+        const card = el("resultCard");
+        card.classList.add("flash");
+        setTimeout(() => card.classList.remove("flash"), 350);
+      }
+
+      lastCalc = {
+        id: Date.now(),
+        direction,
+        dirText,
+        amount,
+        rate,
+        formula,
+        result: rounded,
+        dec,
+        unit,
+        time,
+        feeMillions: null,
+        feePerMillion: null,
+        feeTotal: null,
+        netAfterFee: null
+      };
+      return lastCalc;
+    }
+
+    function calcFee() {
+      const base = calculate() || lastCalc;
+      const millionsInput = parseNum(el("feeMillionsInput").value);
+      const millions = millionsInput > 0 ? millionsInput : (base && base.direction === "IR_TO_AF" ? base.amount / 1000000 : 0);
+      const feePerM = parseNum(el("feePerMillionInput").value);
+      const totalFee = (Number.isFinite(millions) ? millions : 0) * (Number.isFinite(feePerM) ? feePerM : 0);
+      const gross = base ? base.result : 0;
+      const net = gross - totalFee;
+
+      el("feeFormula").textContent = `${fmt(feePerM || 0, 2).replace(/\.00$/, "")} × ${fmt(millions || 0, 2).replace(/\.00$/, "")}`;
+      el("feeTotal").textContent = `${fmt(totalFee, 2).replace(/\.00$/, "")} AFN`;
+      el("feeNet").textContent = `${fmt(net, 2).replace(/\.00$/, "")} ${base ? base.unit : ""}`;
+
+      return { millions, feePerM, totalFee, net, base };
+    }
+
+    function getHistory() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveHistoryItem(item) {
+      if (!item) return;
+      const list = getHistory();
+      list.unshift(item);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 100)));
+      renderHistory();
+      showToast("در تاریخچه ذخیره شد");
+    }
+
+    function renderHistory() {
+      const list = getHistory();
+      const wrap = el("historyList");
+      if (!list.length) {
+        wrap.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">هنوز محاسبه‌ای ذخیره نشده است.</div>`;
+        return;
+      }
+      wrap.innerHTML = "";
+      list.forEach((item) => {
+        const div = document.createElement("div");
+        div.className = "hist-item";
+        div.innerHTML = `
+          <div class="hist-head">
+            <span>${item.dirText}</span>
+            <span dir="ltr">${item.time}</span>
+          </div>
+          <div class="hist-val" dir="ltr">${item.formula} = ${fmt(item.result, item.dec || 0)} ${item.unit}</div>
+          <div class="hist-actions">
+            <button class="mini-btn" type="button">🧾 رسید</button>
+            <button class="mini-btn danger" type="button">حذف</button>
+          </div>
+        `;
+        const [rBtn, dBtn] = div.querySelectorAll("button");
+        rBtn.onclick = () => openReceipt(item);
+        dBtn.onclick = () => {
+          const next = getHistory().filter((x) => x.id !== item.id);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+          renderHistory();
+        };
+        wrap.appendChild(div);
+      });
+    }
+
+    function drawReceipt(data) {
+      const c = el("receiptCanvas");
+      const ctx = c.getContext("2d");
+      ctx.clearRect(0, 0, c.width, c.height);
+
+      ctx.fillStyle = "#F8FAFC";
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      ctx.fillStyle = "#0B1F3A";
+      ctx.fillRect(0, 0, c.width, 190);
+      ctx.fillStyle = "#D32F2F";
+      ctx.fillRect(0, 190, c.width, 10);
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.textAlign = "right";
+      ctx.font = "800 44px Vazirmatn, sans-serif";
+      ctx.fillText("ارزیار (ArzYar)", 710, 88);
+      ctx.font = "600 24px Vazirmatn, sans-serif";
+      ctx.fillStyle = "#CBD5E1";
+      ctx.fillText("رسید اطلاع‌رسانی تبدیل ارز و حواله", 710, 136);
+
+      const rows = [
+        ["مسیر انتقال", data.dirText],
+        ["مبلغ ورودی", `${fmt(data.amount)} ${data.direction === "IR_TO_AF" ? "تومان" : "افغانی"}`],
+        ["نرخ روز", String(data.rate)],
+        ["فرمول", data.formula],
+        ["نتیجه محاسبه", `${fmt(data.result, data.dec || 0)} ${data.unit}`],
+        ["تاریخ و ساعت", data.time]
+      ];
+
+      if (data.feeTotal != null) {
+        rows.push(["سود صراف", `${fmt(data.feeTotal, 2).replace(/\.00$/, "")} AFN`]);
+        rows.push(["خالص دریافتی", `${fmt(data.netAfterFee, 2).replace(/\.00$/, "")} ${data.unit}`]);
+      }
+
+      let y = 270;
+      rows.forEach(([k, v]) => {
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(42, y - 50, 676, 78);
+        ctx.strokeStyle = "#E2E8F0";
+        ctx.strokeRect(42, y - 50, 676, 78);
+
+        ctx.fillStyle = "#64748B";
+        ctx.textAlign = "right";
+        ctx.font = "700 24px Vazirmatn, sans-serif";
+        ctx.fillText(k, 690, y);
+
+        ctx.fillStyle = "#0F172A";
+        ctx.textAlign = "left";
+        ctx.font = "800 24px Vazirmatn, sans-serif";
+        ctx.fillText(String(v), 70, y);
+        y += 94;
+      });
+
+      ctx.fillStyle = "#64748B";
+      ctx.textAlign = "center";
+      ctx.font = "600 20px Vazirmatn, sans-serif";
+      ctx.fillText("این رسید صرفاً جهت اطلاع‌رسانی است و انتقال وجه بانکی محسوب نمی‌شود.", 380, 995);
+    }
+
+    function openReceipt(data) {
+      receiptData = data;
+      drawReceipt(data);
+      el("receiptModal").classList.add("open");
+    }
+
+    function receiptText(d) {
+      let txt = `رسید ارزیار (ArzYar)\n${d.dirText}\nمبلغ: ${fmt(d.amount)}\nنرخ: ${d.rate}\nنتیجه: ${fmt(d.result, d.dec || 0)} ${d.unit}\nزمان: ${d.time}`;
+      if (d.feeTotal != null) {
+        txt += `\nسود صراف: ${fmt(d.feeTotal, 2).replace(/\.00$/, "")} AFN\nخالص دریافتی: ${fmt(d.netAfterFee, 2).replace(/\.00$/, "")} ${d.unit}`;
+      }
+      return txt;
+    }
+
+    // رویدادها
+    el("dirIrToAf").onclick = () => setDirection("IR_TO_AF");
+    el("dirAfToIr").onclick = () => setDirection("AF_TO_IR");
+    el("amountInput").addEventListener("input", () => calculate());
+    el("rateInput").addEventListener("input", () => calculate());
+    el("calcBtn").onclick = () => {
+      const res = calculate(true);
+      if (res) el("resultCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+    el("clearAmountBtn").onclick = () => { el("amountInput").value = ""; calculate(); };
+    el("clearRateBtn").onclick = () => { el("rateInput").value = ""; calculate(); };
+
+    el("saveHistBtn").onclick = () => saveHistoryItem(calculate());
+    el("copyBtn").onclick = () => {
+      const res = calculate();
+      if (!res) return;
+      navigator.clipboard?.writeText(`${fmt(res.result, res.dec)} ${res.unit}`);
+      showToast("نتیجه کپی شد");
+    };
+    el("receiptBtn").onclick = () => {
+      const res = calculate();
+      if (res) openReceipt(res);
+    };
+
+    el("openFeeBtn").onclick = () => {
+      const res = calculate();
+      if (res && res.direction === "IR_TO_AF") {
+        el("feeMillionsInput").value = String(Math.round((res.amount / 1000000) * 100) / 100);
+      }
+      calcFee();
+      el("feeModal").classList.add("open");
+    };
+    el("closeFeeBtn").onclick = () => el("feeModal").classList.remove("open");
+    el("feeMillionsInput").addEventListener("input", calcFee);
+    el("feePerMillionInput").addEventListener("input", calcFee);
+
+    el("feeReceiptBtn").onclick = () => {
+      const f = calcFee();
+      const base = f.base || calculate();
+      if (!base) return;
+      el("feeModal").classList.remove("open");
+      openReceipt({
+        ...base,
+        feeMillions: f.millions,
+        feePerMillion: f.feePerM,
+        feeTotal: f.totalFee,
+        netAfterFee: f.net
+      });
+    };
+
+    el("closeReceiptBtn").onclick = () => el("receiptModal").classList.remove("open");
+    el("downloadReceiptBtn").onclick = () => {
+      const link = document.createElement("a");
+      link.download = `arzyar-receipt-${Date.now()}.png`;
+      link.href = el("receiptCanvas").toDataURL("image/png");
+      link.click();
+    };
+    el("copyReceiptTextBtn").onclick = () => {
+      if (!receiptData) return;
+      navigator.clipboard?.writeText(receiptText(receiptData));
+      showToast("متن رسید کپی شد");
+    };
+    el("shareReceiptBtn").onclick = async () => {
+      if (!receiptData) return;
+      el("receiptCanvas").toBlob(async (blob) => {
+        if (blob && navigator.canShare) {
+          const file = new File([blob], "arzyar-receipt.png", { type: "image/png" });
+          if (navigator.canShare({ files: [file] })) {
+            try {
+              await navigator.share({ title: "رسید ارزیار", text: receiptText(receiptData), files: [file] });
+              return;
+            } catch {}
+          }
+        }
+        const link = document.createElement("a");
+        link.download = `arzyar-receipt-${Date.now()}.png`;
+        link.href = el("receiptCanvas").toDataURL("image/png");
+        link.click();
+        showToast("رسید دانلود شد؛ می‌توانید ارسال کنید");
+      });
+    };
+
+    el("navCalc").onclick = () => {
+      el("tabCalc").style.display = "block";
+      el("tabHistory").style.display = "none";
+      el("navCalc").classList.add("active");
+      el("navHistory").classList.remove("active");
+    };
+    el("navHistory").onclick = () => {
+      el("tabCalc").style.display = "none";
+      el("tabHistory").style.display = "block";
+      el("navHistory").classList.add("active");
+      el("navCalc").classList.remove("active");
+      renderHistory();
+    };
+    el("clearAllHistBtn").onclick = () => {
+      localStorage.removeItem(STORAGE_KEY);
+      renderHistory();
+    };
+
+    el("themeBtn").onclick = () => {
+      document.documentElement.classList.toggle("dark");
+      el("themeBtn").textContent = document.documentElement.classList.contains("dark") ? "☀️" : "🌙";
+    };
+
+    renderChips();
+    calculate();
+    renderHistory();
+  </script>
+</body>
+</html>
